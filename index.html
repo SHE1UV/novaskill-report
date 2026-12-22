@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaSkill: свой отдел продаж или подрядчик</title>
+<meta name="description" content="Интерактивный отчёт: стоит ли NovaSkill переходить с внешнего отдела продаж на собственный и какой нужен штат.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f3;--card:#fff;--ink:#10252b;--mut:#51666c;--line:#d3dcde;--teal:#008573;--teal2:#b9d8d5;--hot:#d2501c;--hot2:#f1cdbd;--deep:#0c2e33;--good:#1d7a3e;--bad:#b3261e;--warn:#8a5a00}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;color-scheme:light}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Onest,system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,5.3vw,60px);line-height:1.06;letter-spacing:-.03em;font-weight:800;text-wrap:balance;max-width:17ch}
+h2{font-size:clamp(25px,3.3vw,38px);line-height:1.14;letter-spacing:-.022em;font-weight:700;text-wrap:balance;max-width:24ch}
+h3{font-size:18px;line-height:1.3;font-weight:700}
+.mut{color:var(--mut)}
+.lead{max-width:62ch;margin-top:14px;color:var(--mut)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f0a500;outline-offset:3px}
+header{background:var(--deep);color:#fff;padding:34px 0 48px}
+.brand{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:#b6cbce;margin-bottom:48px}
+.brand b{color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+header .lead{color:#cfdee0;font-size:19px;margin-top:22px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{border:0;border-radius:10px;padding:14px 22px;font-weight:700;background:#ffb52e;color:#1f1700;text-decoration:none;min-height:48px}
+.btn:hover{background:#ffc656}
+.btn.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #64868b}
+.btn.g:hover{background:#174248}
+.staff{list-style:none;margin:0;padding:0}
+.staff li{display:grid;grid-template-columns:92px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid #2c5157}
+.staff b{font-size:54px;line-height:1;font-weight:800;letter-spacing:-.04em}
+.staff span{color:#cfdee0;line-height:1.35}
+section{padding:64px 0 0}
+.card{background:var(--card);border-radius:16px;padding:26px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px 32px;flex-wrap:wrap;margin-bottom:26px}
+.seg{display:inline-flex;background:#dbe4e6;border-radius:11px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:9px 16px;border-radius:8px;font-weight:600;font-size:16px;min-height:42px}
+.seg button:hover{background:#cbd7da}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-radius:16px;margin-bottom:18px}
+.kpis div{padding:20px 24px;border-left:1px solid var(--line)}
+.kpis div:first-child{border:0}
+.kpis b,.big{display:block;font-size:38px;line-height:1.1;font-weight:700;letter-spacing:-.03em}
+.kpis span{font-size:15px;color:var(--mut);line-height:1.35;display:block;margin-top:4px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;height:190px;margin-top:18px;border-bottom:1px solid var(--line);align-items:end}
+.col{border:0;background:none;padding:0;height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center}
+.col b{font-size:18px;margin-bottom:6px}
+.col i{display:block;width:min(64px,80%);border-radius:4px 4px 0 0;transition:height .35s,background .2s}
+.xl{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;text-align:center;font-size:15px;color:var(--mut);padding-top:8px}
+.day{position:relative;height:60px;border-radius:6px;background:#dbe4e6;margin-top:22px}
+.day i{position:absolute;left:77.08%;width:16.67%;top:0;bottom:0;background:var(--teal);border-radius:4px}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-top:6px}
+.note{margin-top:16px;color:var(--mut);font-size:16px}
+.row{margin-top:18px}
+.row .l{display:flex;justify-content:space-between;gap:12px;font-size:16px}
+.row .l b{white-space:nowrap}
+.bar{height:22px;margin-top:6px;border-bottom:0;background:#e8edee;border-radius:0 4px 4px 0}
+.bar i{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .35s}
+.sp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.sp p{color:var(--mut);font-size:16px;margin-top:4px;line-height:1.4}
+.fun{display:grid;gap:14px}
+.fr{display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:center}
+.fr .bar{height:46px;margin:0;display:flex;align-items:center}
+.fr .bar b{font-style:normal;padding-left:12px;font-size:20px}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.sim label{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;margin-top:24px}
+.sim label output{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+input[type=range]{width:100%;accent-color:var(--teal);height:36px;margin:8px 0 0;cursor:pointer}
+.status{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;letter-spacing:-.02em}
+.status svg{width:30px;height:30px;flex:none}
+.meter{position:relative;height:22px;background:#e8edee;border-radius:0 4px 4px 0;margin:36px 0 8px}
+.meter i{display:block;height:100%;border-radius:0 4px 4px 0;transition:width .25s}
+.meter u{position:absolute;top:-6px;bottom:-6px;left:66.667%;width:2px;background:var(--ink)}
+.meter em{position:absolute;bottom:32px;left:66.667%;transform:translateX(-50%);font-style:normal;font-size:14px;white-space:nowrap;color:var(--mut)}
+dl{margin:20px 0 0}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
+dt{color:var(--mut)}dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}
+#rec{background:var(--deep);color:#fff;border-radius:20px;padding:44px}
+#rec .lead,#rec .mut{color:#cfdee0}
+#more[hidden]{display:none}
+.plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:34px}
+.plan div{border-top:2px solid #ffb52e;padding-top:16px}
+.plan p,.calc p{margin-top:8px;color:#cfdee0;font-size:16px}
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:36px;padding-top:28px;border-top:1px solid #2c5157}
+details{margin-top:28px}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:9px 12px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+footer{padding:40px 0 56px;color:var(--mut);font-size:15px}
+@media(max-width:820px){.hero,.g2,.sim,.plan,.calc{grid-template-columns:minmax(0,1fr)}.hero{gap:32px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-left:0}.kpis div:nth-child(n+3){border-top:1px solid var(--line)}.sim{gap:28px}}
+@media(max-width:560px){body{font-size:16px}.w{padding:0 16px}.brand{margin-bottom:32px}section{padding-top:48px}.card{padding:20px 18px}.kpis div{padding:16px}.kpis b,.big{font-size:31px}.sp{grid-template-columns:1fr;gap:14px}.fr{grid-template-columns:1fr;gap:6px}#rec{padding:30px 20px;border-radius:16px}.seg{display:flex}.seg button{flex:1 1 auto;padding:9px 6px;font-size:14px;letter-spacing:-.01em}.cta .btn{flex:1 1 100%;text-align:center}.staff li{grid-template-columns:76px 1fr}.staff b{font-size:46px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div class="brand"><b>NovaSkill</b><span>Отчёт для коммерческого директора, данные за июнь–август 2026</span></div>
+<div class="hero">
+<div>
+<h1>Свой отдел продаж нужен. Подрядчика оставить на запуски</h1>
+<p class="lead">Поток вырос почти вдвое, а быстрый ответ получают 6% обращений. Часов у подрядчика достаточно, поэтому главное в переходе не число людей, а управление вечерними сменами.</p>
+<div class="cta"><button class="btn" id="show" aria-expanded="false" aria-controls="more">Показать рекомендацию</button><a class="btn g" href="#sim">Проверить свой сценарий</a></div>
+</div>
+<ul class="staff">
+<li><b>7</b><span>менеджеров в смене на обычный день августа</span></li>
+<li><b>10</b><span>человек в базовом штате при графике 5/2</span></li>
+<li><b>12</b><span>человек с резервом на отпуска, болезни и небольшие пики</span></li>
+</ul>
+</div></div></header>
+
+<main class="w">
+<section id="flow">
+<div class="top"><h2>За два месяца обращений стало почти вдвое больше</h2><div class="seg" id="per" role="group" aria-label="Период"></div></div>
+<div class="kpis" id="kpis" aria-live="polite"></div>
+<div class="g2">
+<div class="card"><h3>Новые тёплые контакты в день</h3><div class="cols" id="c1"></div><div class="xl"><span>Июнь</span><span>Июль</span><span>Август</span></div></div>
+<div class="card"><h3>Горячие заявки в день</h3><div class="cols" id="c2"></div><div class="xl"><span>Июнь</span><span>Июль</span><span>Август</span></div></div>
+</div>
+</section>
+
+<section>
+<h2>Часов у команды хватает, но вечером клиенты ждут</h2>
+<p class="lead">За четыре вечерних часа приходит почти две трети контактов. Если смены распределены ровно по дню, очередь неизбежна даже при полном штате.</p>
+<div class="g2" style="margin-top:26px">
+<div class="card"><h3>64% контактов приходят с 18:30 до 22:30</h3>
+<div class="day" role="img" aria-label="Шкала суток, выделен промежуток с 18:30 до 22:30"><i></i></div>
+<div class="ticks"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<p class="note">В августе это около 113 контактов за вечер. Чтобы сразу закрывать всю связанную с ними работу, нужно до 8 человек одновременно.</p></div>
+<div class="card"><h3>Часы в обычный день августа</h3>
+<div class="row"><div class="l"><span>Активность подрядчика: 9,2 × 6,2 ч</span><b>57 ч</b></div><div class="bar"><i style="width:100%;background:var(--teal)"></i></div></div>
+<div class="row"><div class="l"><span>Нужно полезной работы</span><b>48 ч</b></div><div class="bar"><i style="width:84.2%;background:#64868b"></i></div></div>
+<p class="note">Запас около 19%, а ответы всё равно медленные. Вероятная причина в расписании и порядке обработки: расклада смен в данных нет, его стоит запросить первым.</p></div>
+</div>
+<div class="card sp"><div><b class="big">8 ч 40 мин</b><p>медиана первого касания</p></div><div><b class="big">6%</b><p>получают ответ за 15 минут</p></div><div><b class="big">34%</b><p>получают ответ за 3 рабочих часа</p></div></div>
+</section>
+
+<section>
+<div class="top"><h2 id="ft"></h2><div class="seg" id="fseg" role="group" aria-label="Воронка"></div></div>
+<div class="card"><div class="fun" id="fun" aria-live="polite"></div><p class="note" id="fn"></p></div>
+</section>
+
+<section id="sim">
+<h2>Сколько менеджеров ставить в смену</h2>
+<p class="lead">Выберите тип дня и подвигайте слайдер. Расчёт исходит из 7 полезных часов на человека за смену.</p>
+<div class="card sim" style="margin-top:26px">
+<div>
+<div class="seg" id="dseg" role="group" aria-label="Тип дня"></div>
+<label for="n"><span>Менеджеров в смене</span><output id="no" for="n"></output></label>
+<input type="range" id="n" min="3" max="30" value="7">
+<p class="note" id="dn"></p>
+</div>
+<div>
+<div class="status" id="st" aria-live="polite"></div>
+<div class="meter"><i id="mb"></i><u></u><em>предел 100%</em></div>
+<dl id="sd"></dl>
+</div></div>
+</section>
+
+<section>
+<div id="rec">
+<h2>Решение: переходить поэтапно, с ядром из 10 человек</h2>
+<p class="lead">Своя команда даёт контроль над вечером и горячими заявками. Держать постоянный штат под пик запуска незачем: такие дни требуют до 27 менеджеров в смене, но длятся около двух дней.</p>
+<div id="more" hidden>
+<div class="plan">
+<div><h3>1. Сначала вечер</h3><p>Из 7 человек в смене поставить 2 на день и 5 на вечер. Вечером это один новый контакт примерно каждые 10 минут на менеджера. Повторные звонки и напоминания об оплате перенести на день.</p></div>
+<div><h3>2. Горячие заявки себе</h3><p>Первые свои менеджеры берут горячие заявки: полная оплата у них в 6 раз чаще, чем у тёплых контактов. Подрядчик пока ведёт остальное.</p></div>
+<div><h3>3. Ядро и запуски</h3><p>Довести штат до 10, затем до 12. Подрядчика оставить на дни запусков, когда поток в 2,4–3,9 раза выше обычного.</p></div>
+</div>
+<div class="calc">
+<div><h3>Как посчитан штат</h3><p>48 ч ÷ 7 ч = 6,9, значит 7 человек в смене. За неделю это 49 смен. При 5 сменах на человека нужно 10 сотрудников, с резервом 20% нужно 12.</p><p>В задании указан и график 5/2, и 6 смен в неделю. Взят 5/2. При 6 сменах хватило бы 9 человек, с резервом 11.</p></div>
+<div><h3>Что проверить до найма</h3><p>Стоимость: в данных нет ни зарплат, ни цены подрядчика, поэтому окупаемость пока не доказана.</p><p>Расписание подрядчика: если перенос смен на вечер быстро поднимет скорость ответа, переход можно делать спокойнее.</p><p>Цель пилота на месяц: поднять долю ответов за 15 минут с 6% до 50%. Цель предложена автором отчёта.</p></div>
+</div></div>
+<div class="cta"><button class="btn" id="tog" aria-expanded="false" aria-controls="more">Показать план и расчёт</button></div>
+</div>
+<details><summary>Исходные данные и допущения</summary>
+<div class="tw"><table><thead><tr><th>Показатель</th><th>Июнь</th><th>Июль</th><th>Август</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="note">48 часов работы относятся к августу. Для других месяцев и дней запуска нагрузка пересчитана пропорционально числу контактов. Резерв 20% принят как допущение. Баланс: загрузка 85–100%, выше дефицит, ниже резерв.</p></details>
+</section>
+</main>
+<footer class="w">Тестовое задание. Компания и цифры вымышлены.</footer>
+
+<script>
+const $=s=>document.querySelector(s),H=7,AUG=176,W=48;
+const P=[{n:'Июнь',c:92,h:9},{n:'Июль',c:127,h:14},{n:'Август',c:176,h:18}];
+P.forEach(p=>{p.w=W*p.c/AUG;p.m=Math.ceil(p.w/H)});
+const f=(x,d=0)=>x.toLocaleString('ru-RU',{maximumFractionDigits:d});
+const pl=(n,a,b,c)=>{const t=n%100,o=n%10;return t>10&&t<20?c:o==1?a:o>1&&o<5?b:c};
+function seg(el,names,cb,start){const b=names.map((n,i)=>{const x=document.createElement('button');x.type='button';x.textContent=n;x.onclick=()=>set(i);el.append(x);return x});
+ function set(i){b.forEach((x,k)=>x.setAttribute('aria-pressed',k==i));cb(i)}set(start);return set}
+// период
+function cols(el,k,on,off,cur){if(!el.children.length)P.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.className='col';b.innerHTML='<b></b><i></i>';b.onclick=()=>setP(i);el.append(b)});
+ const mx=Math.max(...P.map(p=>p[k]));[...el.children].forEach((b,i)=>{b.children[0].textContent=P[i][k];b.children[1].style.cssText=`height:${P[i][k]/mx*82}%;background:${i==cur?on:off}`;b.setAttribute('aria-label',`${P[i].n}: ${P[i][k]}`);b.title=`${P[i].n}: ${P[i][k]} в день`})}
+let setP=()=>{};
+setP=seg($('#per'),P.map(p=>p.n),i=>{const p=P[i];
+ const g=i?`+${f((p.c/P[0].c-1)*100)}% к июню`:'точка отсчёта';
+ $('#kpis').innerHTML=`<div><b>${p.c}</b><span>${pl(p.c,'тёплый контакт','тёплых контакта','тёплых контактов')} в день, ${g}</span></div><div><b>${p.h}</b><span>горячих заявок в день, ${f(p.h/p.c*100,1)}% от контактов</span></div><div><b>${i<2?'≈ ':''}${f(p.w)} ч</b><span>полезной работы в день</span></div><div><b>${p.m}</b><span>${pl(p.m,'менеджер','менеджера','менеджеров')} нужно в смене</span></div>`;
+ cols($('#c1'),'c','var(--teal)','var(--teal2)',i);cols($('#c2'),'h','var(--hot)','var(--hot2)',i)},2);
+// воронка
+const F=[{t:'Из 100 тёплых контактов полностью платят 7',v:[100,64,18,7],c:'var(--teal2)',s:'Тёплые контакты',e:'Больше всего людей теряется между диалогом и заказом: из 64 остаются 18. Из них полностью платят 39%. Здесь помогут напоминания об оплате в течение 14 дней.'},{t:'Горячие заявки платят в 6 раз чаще',v:[100,82,61,43],c:'var(--hot2)',s:'Горячие заявки',e:'Из 61 оформившего заказ полностью платят 43, то есть 70%. Поэтому горячим заявкам нужен самый быстрый ответ.'}];
+const L=['Обратились','Начали диалог','Оформили заказ или внесли деньги','Полностью оплатили за 14 дней'];
+$('#fun').innerHTML=L.map(l=>`<div class="fr"><span>${l}</span><div class="bar"><i style="position:relative;display:flex;align-items:center"><b></b></i></div></div>`).join('');
+seg($('#fseg'),F.map(x=>x.s),i=>{const x=F[i];$('#ft').textContent=x.t;$('#fn').textContent=x.e;document.querySelectorAll('#fun i').forEach((b,k)=>{b.style.width=x.v[k]+'%';b.style.background=x.c;b.firstChild.textContent=x.v[k]})},0);
+// сценарий
+const D=[{n:'Обычный день',c:176,s:7,t:'Август: 176 контактов, около 48 часов работы.'},{n:'Запуск',c:420,s:17,t:'В среднем 420 контактов, около 115 часов работы.'},{n:'Пик запуска',c:690,s:27,t:'До 690 контактов, около 188 часов работы.'}];
+let d=D[0];const n=$('#n');
+const I={bad:'<path d="M12 3 22 20H2Z M12 9v5 M12 17v.5"/>',ok:'<circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.5 3 3 6-7"/>',res:'<circle cx="12" cy="12" r="9.5"/><path d="M12 7v10M7 12h10"/>'};
+function sim(){const m=+n.value,w=W*d.c/AUG,l=w/(m*H)*100,s=l>100?['Дефицит','var(--bad)',I.bad]:l>=85?['Баланс','var(--good)',I.ok]:['Резерв','var(--teal)',I.res];
+ const b=Math.ceil(m*7/5);$('#no').textContent=m;
+ $('#st').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="${s[1]}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${s[2]}</svg><span>${s[0]}</span>`;
+ $('#mb').style.cssText=`width:${Math.min(l/1.5,100)}%;background:${s[1]}`;
+ const gap=m*H-w;
+ $('#sd').innerHTML=[['Загрузка смены',f(l)+'%'],['Работы на менеджера',f(w/m,1)+' ч из 7'],['Новых контактов на менеджера',f(d.c/m)],[gap<0?'Не хватает за день':'Свободно за день',f(Math.abs(gap),1)+' ч'],...(d==D[0]?[['Штат при графике 5/2',b+', с резервом '+Math.ceil(b*1.2)]]:[])].map(x=>`<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}
+n.oninput=sim;
+seg($('#dseg'),D.map(x=>x.n),i=>{d=D[i];$('#dn').textContent=d.t+(i?' Держать такую смену постоянно незачем, пик длится около 2 дней.':' Подрядчик выводит в смену в среднем 9,2 человека.');n.value=i?9:7;sim()},0);
+// рекомендация
+function rec(o){$('#more').hidden=!o;['#show','#tog'].forEach(s=>$(s).setAttribute('aria-expanded',o));$('#tog').textContent=o?'Свернуть':'Показать план и расчёт'}
+$('#show').onclick=()=>{rec(true);$('#rec').scrollIntoView()};
+$('#tog').onclick=()=>rec($('#more').hidden);
+$('#tb').innerHTML=[['Тёплые контакты в день','c',0],['Горячие заявки в день','h',0],['Часы работы в день, расчёт','w',0],['Менеджеров в смене, расчёт','m',0]].map(r=>`<tr><td>${r[0]}</td>${P.map(p=>`<td>${f(p[r[1]],r[2])}</td>`).join('')}</tr>`).join('');
+</script>
+</body></html>
